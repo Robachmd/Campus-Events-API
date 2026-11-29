@@ -1,1 +1,1 @@
-export type Role = 'staff' | 'customer'|'admin';
+export type Role = 'organizer' | 'student'|'admin';

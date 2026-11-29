@@ -9,6 +9,7 @@ export const EVENTS: Event[] = [
         eventDate: '2026-12-04T02:03:00.000Z',
         category: 'technology',
         isPublished: true,
+        organizerId: 10,
     },
     {
         id: 'evt-102',
@@ -18,6 +19,7 @@ export const EVENTS: Event[] = [
         eventDate: '2026-12-10T12:12:40.000Z',
         category: 'business',
         isPublished: true,
+        organizerId: 20,
     },
     {
         id: 'evt-103',
@@ -27,6 +29,7 @@ export const EVENTS: Event[] = [
         eventDate: '2026-12-15T2:20:05.000Z',
         category: 'engineering',
         isPublished: true,
+        organizerId: 10,
     },
     {
         id: 'evt-104',
@@ -36,6 +39,7 @@ export const EVENTS: Event[] = [
         eventDate: '2026-12-20T12:50:50.000Z',
         category: 'career',
         isPublished: false,
+        organizerId: 20,
     },
     {
         id: 'evt-105',
@@ -45,6 +49,7 @@ export const EVENTS: Event[] = [
         eventDate: '2026-12-25T05:35:00.000Z',
         category: 'technology',
         isPublished: true,
+        organizerId: 10,
     },
     ];
 

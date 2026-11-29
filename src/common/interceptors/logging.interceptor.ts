@@ -10,7 +10,6 @@ intercept(ctx: ExecutionContext, next: CallHandler): Observable<unknown> {
     const req = ctx.switchToHttp().getRequest<Request>();
     const started = Date.now();
     const requestId = req.headers['x-request-id'];
-
     const handler = `${ctx.getClass().name}.${ctx.getHandler().name}`;
 
     return next.handle().pipe(
