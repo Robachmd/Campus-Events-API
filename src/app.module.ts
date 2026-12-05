@@ -3,7 +3,9 @@ import {
   NestModule,
   MiddlewareConsumer,
 } from '@nestjs/common';
-
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { resolve } from 'node:path';
+import { ImagesModule } from './images/images.module.js';
 import { ConfigModule } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
@@ -21,12 +23,18 @@ import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js
 
 @Module({
   imports: [
+    ServeStaticModule.forRoot({
+    rootPath: resolve(process.cwd(), process.env.UPLOAD_DIR ?? 'uploads'),
+    serveRoot: '/static',
+    serveStaticOptions: { index: false },
+  }),
     ConfigModule.forRoot({ isGlobal: true }),
     LoggerModule.forRoot(),
 
     AuthModule,
     UsersModule,
     EventsModule,
+    ImagesModule,
   ],
 
   controllers: [AppController],

@@ -7,6 +7,12 @@ export interface Event{
     category:string;
     isPublished:boolean;
     organizerId: number;
+    imageKey?: string;
+    thumbnailKey?: string;
+
+    originalImageName?: string;
+    imageMimeType?: string;
+    imageSize?: number;
 }
 export interface Session{
     id:string;
