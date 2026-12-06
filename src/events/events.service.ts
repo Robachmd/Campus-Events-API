@@ -4,18 +4,21 @@ import {
     NotFoundException,
 } from '@nestjs/common';
 import { PinoLogger } from 'nestjs-pino';
-
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { EVENTS_REPOSITORY } from './events.repository.js';
 import type { EventsRepository } from './events.repository.js';
 import { FindEventsQueryDto } from './dto/find-events-query.dto.js';
 import { CreateEventsDto } from './dto/create-event.dto.js';
 import { Page, Event, Session } from './events.types.js';
 import type { AuthenticatedUser } from './event.policy.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 
 @Injectable()
 export class EventsService {
     constructor(
+        private readonly notificationsService: NotificationsService,
         private readonly logger: PinoLogger,
+        private readonly eventEmitter: EventEmitter2,
         @Inject(EVENTS_REPOSITORY)
         private readonly repo: EventsRepository,
     ) {
@@ -188,6 +191,8 @@ export class EventsService {
 
         const savedEvent = this.repo.save(event);
 
+        this.eventEmitter.emit('campus.event.created', savedEvent);
+
         this.logger.info(
             { eventId: savedEvent.id },
             'Campus event created',
@@ -195,4 +200,4 @@ export class EventsService {
 
         return savedEvent;
     }
-}
+    }

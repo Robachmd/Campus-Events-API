@@ -1,69 +1,175 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+const features = [
+  {
+    number: "01",
+    title: "Discover Events",
+    description:
+      "Find workshops, seminars, competitions, cultural celebrations, and other activities happening around your campus.",
+  },
+  {
+    number: "02",
+    title: "Connect with People",
+    description:
+      "Explore opportunities to meet students, participate in activities, and become part of your campus community.",
+  },
+  {
+    number: "03",
+    title: "Create Experiences",
+    description:
+      "Organize campus events, share important details, and bring your ideas to life.",
+  },
+];
+
+const categories = [
+  { icon: "🎓", name: "Academic" },
+  { icon: "💻", name: "Technology" },
+  { icon: "🎨", name: "Arts & Culture" },
+  { icon: "⚽", name: "Sports" },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="hero-section">
+        <div className="container hero-content">
+          <div className="hero-text">
+            <span className="eyebrow">
+              YOUR CAMPUS. YOUR COMMUNITY. YOUR EVENTS.
+            </span>
+
+            <h1>
+              Something exciting is always happening <span>on campus.</span>
+            </h1>
+
+            <p>
+              Discover whats happening around you. Explore campus events,
+              connect with your community, and create experiences worth
+              remembering.
+            </p>
+
+            <div className="hero-actions">
+              <Link href="/events" className="button button-primary">
+                Explore Events <span>→</span>
+              </Link>
+
+              <Link href="/events/create" className="button button-outline">
+                Create an Event
+              </Link>
+            </div>
+
+            <div className="hero-note">
+              <span className="note-dot" />
+              Discover. Participate. Create.
+            </div>
+          </div>
+
+          <div className="hero-visual">
+            <div className="visual-main">
+              <div className="visual-top">
+                <span className="visual-label">CAMPUS LIFE</span>
+                <span className="visual-symbol">✳</span>
+              </div>
+
+              <div className="visual-illustration">
+                <div className="illustration-circle circle-one" />
+                <div className="illustration-circle circle-two" />
+                <div className="illustration-card card-one">
+                  <span>🎤</span>
+                  <small>Talks & workshops</small>
+                </div>
+                <div className="illustration-card card-two">
+                  <span>🎨</span>
+                  <small>Creative events</small>
+                </div>
+                <div className="illustration-card card-three">
+                  <span>⚽</span>
+                  <small>Campus activities</small>
+                </div>
+                <div className="illustration-center">C</div>
+              </div>
+
+              <div className="visual-bottom">
+                <span>MAKE EVERY CAMPUS DAY COUNT.</span>
+                <span>01 — 03</span>
+              </div>
+            </div>
+
+            <div className="floating-note">
+              <span className="floating-icon">✦</span>
+              <div>
+                <strong>Find your next experience</strong>
+                <small>It starts here.</small>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="category-section">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">EXPLORE YOUR INTERESTS</span>
+              <h2>Something for everyone.</h2>
+            </div>
+            <Link href="/events" className="text-link">
+              View all events →
+            </Link>
+          </div>
+
+          <div className="category-grid">
+            {categories.map((category) => (
+              <Link href="/events" className="category-card" key={category.name}>
+                <span className="category-icon">{category.icon}</span>
+                <span>{category.name}</span>
+                <span className="category-arrow">↗</span>
+              </Link>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="features-section">
+        <div className="container">
+          <div className="features-heading">
+            <span className="eyebrow">MORE THAN JUST EVENTS</span>
+            <h2>Make campus life <span>more meaningful.</span></h2>
+            <p>
+              Campus Fair makes it easier for students and organizers to
+              discover opportunities and bring campus communities together.
+            </p>
+          </div>
+
+          <div className="features-grid">
+            {features.map((feature) => (
+              <article className="feature-card" key={feature.number}>
+                <span className="feature-number">{feature.number}</span>
+                <div className="feature-line" />
+                <h3>{feature.title}</h3>
+                <p>{feature.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="organizer-section">
+        <div className="container organizer-content">
+          <div>
+            <span className="eyebrow">HAVE AN IDEA?</span>
+            <h2>Bring your next campus event to life.</h2>
+            <p>
+              Have a workshop, competition, seminar, or celebration to
+              organize? Share it with your campus community.
+            </p>
+          </div>
+
+          <Link href="/events/create" className="button button-light">
+            Create Your Event <span>→</span>
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

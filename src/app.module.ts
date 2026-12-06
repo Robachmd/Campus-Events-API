@@ -20,9 +20,11 @@ import { RolesGuard } from './common/guards/roles.guard.js';
 import { EnvelopeInterceptor } from './common/interceptors/envelope.interceptor.js';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor.js';
 import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js';
-
+import { EventEmitterModule } from '@nestjs/event-emitter';
+import { MailModule } from './mail/mail.module.js';
 @Module({
   imports: [
+    EventEmitterModule.forRoot(),
     ServeStaticModule.forRoot({
     rootPath: resolve(process.cwd(), process.env.UPLOAD_DIR ?? 'uploads'),
     serveRoot: '/static',
@@ -35,6 +37,7 @@ import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor.js
     UsersModule,
     EventsModule,
     ImagesModule,
+    MailModule,
   ],
 
   controllers: [AppController],
